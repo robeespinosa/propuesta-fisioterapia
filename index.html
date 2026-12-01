@@ -17,7 +17,7 @@
   --mx:0; --my:0;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#0D0D0D;--white:#1A1A19;--stone:#262624;--ink:#F4F4F2;--hair:rgba(244,244,242,.16);color-scheme:dark}}
+
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--canvas);color:var(--ink);font-family:var(--f-head);overflow-x:hidden}
@@ -42,7 +42,7 @@ h1 .mute{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .chip{border:1px solid var(--hair);border-radius:var(--r-pill);padding:8px 16px}
 .sphere{position:absolute;right:-3vw;top:6vh;width:clamp(90px,13vw,200px);mix-blend-mode:multiply;border-radius:50%;transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-24px));transition:transform .9s var(--ease);pointer-events:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sphere{mix-blend-mode:screen;opacity:.9;filter:invert(0)}}
+
 
 /* columna bento */
 .right{display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:0}
@@ -148,7 +148,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px;cursor:pointer}
 .old{font-family:var(--f-mono);font-size:12px;opacity:.75}
 .sel.card{outline:3px solid var(--ink)}
 .card[role=button]{cursor:pointer;transition:transform .5s var(--ease)}.card[role=button]:hover{transform:translateY(-4px)}
-#s1,#s1 .left{min-width:0}#s1{grid-template-columns:minmax(0,65fr) minmax(0,35fr);max-width:100vw;overflow-x:hidden}#s1 h1{font-size:clamp(40px,6.2vw,104px)}#s1 .sphere{right:2vw}.deck{overflow-x:hidden}</style>
+#s1,#s1 .left{min-width:0}#s1{grid-template-columns:minmax(0,65fr) minmax(0,35fr);max-width:100vw;overflow-x:hidden}#s1 h1{font-size:clamp(40px,6.2vw,104px)}#s1 .sphere{right:2vw}.deck{overflow-x:hidden}:root{--canvas:#121212;--white:#1E1E1D;--stone:#2A2A28;--ink:#F4F4F2;--hair:rgba(244,244,242,.16);color-scheme:dark}.sphere,.img img{mix-blend-mode:normal!important}</style>
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div>
