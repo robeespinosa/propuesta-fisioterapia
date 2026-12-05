@@ -245,7 +245,7 @@ render(2);})();</script><script>(function(){var V=[];var tr=document.getElementB
 function build(){tr.innerHTML='';var items=V.length?V:[null,null,null,null,null];items.forEach(function(id){var d=document.createElement('div');d.className='vi';
  if(id){d.innerHTML='<iframe loading="lazy" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1" title="Vídeo"></iframe>'}
  else{d.innerHTML='<div class="vph">Vídeo viral · pendiente de enlace</div>'}
- tr.appendChild(d)});tr.appendChild(tr.firstElementChild.cloneNode(true));}
-build();var x=0,paused=false;var car=document.getElementById('car');car.onmouseenter=function(){paused=true};car.onmouseleave=function(){paused=false};
+ tr.appendChild(d)});var n=tr.children.length;for(var k=0;k<n;k++)tr.appendChild(tr.children[k].cloneNode(true));}
+build();var x=0,paused=false;
 function step(){if(!paused){x-=0.35;var w=tr.scrollWidth/2;if(-x>=w)x=0;tr.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
 requestAnimationFrame(step);})();</script></body></html>
