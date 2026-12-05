@@ -173,7 +173,7 @@ img[alt^="Agenda con"]{width:auto!important;max-height:300px;max-width:100%}
 .cal-img{width:100%;border-radius:20px;display:block}
 .car{overflow:hidden;position:relative;border-radius:var(--r-card);background:var(--stone);padding:10px 0}
 .car .vtrack{display:flex;gap:14px;width:max-content;will-change:transform}
-.car .vi{width:260px;height:340px;border-radius:18px;overflow:hidden;background:#0D0D0D;flex:0 0 auto;position:relative}
+.vwrap{display:flex;flex-direction:column;gap:8px;width:192px;flex:0 0 auto}.vstat{background:var(--white);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-family:var(--f-mono);font-size:12px;color:#0D0D0D}.vstat .sl{opacity:.75}.vstat .sv{font-family:var(--f-head);font-size:20px;font-weight:800;letter-spacing:-.02em}.vstat .sg{width:100%;height:30px;margin-top:4px}.car .pi{width:230px;height:250px;border-radius:14px;overflow:hidden;flex:0 0 auto;background:var(--stone)}.car .pi img{width:100%;height:100%;object-fit:cover;display:block}.car{flex:0 0 auto}.car .vi{width:192px;height:340px;border-radius:18px;overflow:hidden;background:#0D0D0D;flex:0 0 auto;position:relative}
 .car iframe{width:100%;height:100%;border:0}
 .car .vph{display:flex;align-items:center;justify-content:center;height:100%;color:#F4F4F2;text-align:center;padding:20px;font-family:var(--f-mono);font-size:13px}
 #s1 .right{grid-template-rows:auto minmax(0,1fr) auto}#s1 .acid{aspect-ratio:auto!important;height:clamp(220px,34vh,320px)}#s1 .coal{min-height:200px}.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:720px;align-items:end}.lc{display:flex;flex-direction:column;gap:4px}.lc i{display:block;background:var(--stone);border-radius:14px 14px 0 0}.lc i.g{background:var(--acid)}.lc i.sc{background:var(--ink);border:1px solid var(--line)}.lc b{font-size:15px;margin-top:2px}.lc span{font-size:13px;font-weight:500;opacity:.8}@media (max-height:820px){.h{font-size:clamp(30px,4.6vw,64px)}.card{padding:12px 16px}.c{gap:12px}.deck .s{padding-top:56px}}.chips{gap:6px}.ch{padding:6px 12px;font-size:13px}.lvl{margin-top:4px}
@@ -217,7 +217,7 @@ img[alt^="Agenda con"]{width:auto!important;max-height:300px;max-width:100%}
 <div class="legend up" style="--d:.3s"><span><i style="background:var(--ink)"></i>Vídeo</span><span><i style="background:var(--acid)"></i>Publicación de imagen</span><span><i style="background:var(--stone)"></i>Hueco libre</span></div>
 <div class="cal" id="cal"></div>
 <p class="mono up" style="margin-top:6px">Vídeos virales del sector</p>
-<div class="car up" id="car"><div class="vtrack" id="vtrack"></div></div></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 2 · Competencia y contenido</span><span>02 / 02</span></div>
+<div class="car up" id="car"><div class="vtrack" id="vtrack"></div></div><p class="mono up" style="margin-top:6px">Publicaciones de referencia</p><div class="car up" id="car2" style="padding:8px 0"><div class="vtrack" id="ptrack"></div></div></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 2 · Competencia y contenido</span><span>02 / 02</span></div>
 <h2 class="h sm"><span class="rv"><span>Qué ganchos</span></span><span class="rv"><span>traen clientes.</span></span></h2>
 <div class="grid">
 <div class="card up" style="--d:.2s"><span class="n">Gancho 01</span><b>Un problema frecuente, explicado en 20 s</b><p>Dolor de cuello o lumbar al teclear: qué lo causa y qué hacer.</p></div>
@@ -241,11 +241,17 @@ function render(k){var p=P[k],c=document.getElementById('cal');c.innerHTML='';
  document.getElementById('lbl').textContent=p.lbl;
  [].forEach.call(document.querySelectorAll('[data-pl]'),function(e){e.classList.toggle('on',+e.dataset.pl===k)})}
 [].forEach.call(document.querySelectorAll('[data-pl]'),function(e){e.onclick=function(){render(+e.dataset.pl)}});
-render(2);})();</script><script>(function(){var V=["LnDQOnQQrBc", "1Pjk0M_l5Xo", "T_Cn0uDMszs", "JPeKWKARu3Q", "HMwwzsdQEHc", "TjrXGV55JBA"];var tr=document.getElementById('vtrack');
-function build(){tr.innerHTML='';var items=V.length?V:[null,null,null,null,null];items.forEach(function(id){var d=document.createElement('div');d.className='vi';
- if(id){d.innerHTML='<iframe loading="lazy" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1" title="Vídeo"></iframe>'}
- else{d.innerHTML='<div class="vph">Vídeo viral · pendiente de enlace</div>'}
- tr.appendChild(d)});var n=tr.children.length;for(var k=0;k<n;k++)tr.appendChild(tr.children[k].cloneNode(true));}
-build();var x=0,paused=false;
-function step(){if(!paused){x-=0.35;var w=tr.scrollWidth/2;if(-x>=w)x=0;tr.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
-requestAnimationFrame(step);})();</script></body></html>
+render(2);})();</script><script>(function(){var V=["LnDQOnQQrBc", "1Pjk0M_l5Xo", "T_Cn0uDMszs", "JPeKWKARu3Q", "HMwwzsdQEHc", "TjrXGV55JBA"];var S=[null, null, null, null, null, null];var P=["assets/post-02.jpg", "assets/post-05.jpg", "assets/post-08.jpg", "assets/post-10.jpg", "assets/post-11.jpg", "assets/post-12.jpg"];
+function loop(t,sp){var x=0;function st(){x-=sp;var w=t.scrollWidth/2;if(-x>=w)x=0;t.style.transform='translateX('+x+'px)';requestAnimationFrame(st)}requestAnimationFrame(st)}
+function dup(t){var n=t.children.length;for(var k=0;k<n;k++)t.appendChild(t.children[k].cloneNode(true))}
+function stat(s){if(!s)return '<span class="sl">Insights</span><b class="sv">Pendiente de datos</b><svg viewBox="0 0 120 30" class="sg"><polyline points="0,27 120,27" fill="none" stroke="#9AA0A6" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+ var mx=Math.max.apply(null,s.series),pts=s.series.map(function(y,i){return (i*120/(s.series.length-1))+','+(28-(y/mx)*24)}).join(' ');
+ return '<span class="sl">Visualizaciones</span><b class="sv">'+s.views.toLocaleString('es-ES')+'</b><svg viewBox="0 0 120 30" class="sg"><polyline points="'+pts+'" fill="none" stroke="#B8613F" stroke-width="2.5"/></svg>'}
+var tr=document.getElementById('vtrack');var items=V.length?V:[null,null,null,null,null];
+items.forEach(function(id,i){var w=document.createElement('div');w.className='vwrap';var d=document.createElement('div');d.className='vi';
+ d.innerHTML=id?'<iframe loading="lazy" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1" title="Vídeo"></iframe>':'<div class="vph">Vídeo viral · pendiente de enlace</div>';
+ var s=document.createElement('div');s.className='vstat';s.innerHTML=stat(S[i]);w.appendChild(d);w.appendChild(s);tr.appendChild(w)});
+dup(tr);loop(tr,0.35);
+var pt=document.getElementById('ptrack');P.forEach(function(src){var d=document.createElement('div');d.className='pi';d.innerHTML='<img src="'+src+'" alt="Publicación de referencia">';pt.appendChild(d)});dup(pt);loop(pt,0.45);
+})();
+</script></body></html>
