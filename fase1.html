@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fase 1 · Propuesta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+/* ===== TOKENS ===== */
+:root{
+  --canvas:#F4F4F2; --white:#FFFFFF; --stone:#E6E6E3; --coal:#0D0D0D; --acid:#FFE600;
+  --ink:#0D0D0D; --ink-on-coal:#F4F4F2; --hair:rgba(13,13,13,.12);
+  --r-card:28px; --r-pill:999px;
+  --f-head:'Syne',system-ui,sans-serif; --f-mono:'Plus Jakarta Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --t:.7s;
+  --pad:clamp(20px,3.4vw,56px);
+  --mx:0; --my:0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f-head);overflow-x:hidden}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:var(--f-mono);font-size:clamp(12px,1vw,14px);letter-spacing:0;font-weight:600}
+
+/* ===== SLIDE MAESTRA ===== */
+.slide{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:65fr 35fr;gap:var(--pad);padding:var(--pad);position:relative}
+.left{display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;padding-right:2vw}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+h1{font-weight:800;font-size:clamp(44px,8.6vw,148px);line-height:.95;letter-spacing:-.04em}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l>span{display:block;transform:translateY(105%);animation:up var(--t) var(--ease) forwards}
+h1 .l:nth-child(2)>span{animation-delay:.08s}
+h1 .l:nth-child(3)>span{animation-delay:.2s}
+h1 .l:nth-child(4)>span{animation-delay:.28s}
+h1 .mute{color:transparent;-webkit-text-stroke:2px var(--ink)}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;animation:in var(--t) var(--ease) .55s forwards}
+@keyframes in{to{opacity:1}}
+.sub{max-width:44ch;font-family:var(--f-head);font-weight:700;font-size:clamp(16px,1.6vw,22px);line-height:1.25;letter-spacing:-.01em}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--hair);border-radius:var(--r-pill);padding:8px 16px}
+.sphere{position:absolute;right:-3vw;top:6vh;width:clamp(90px,13vw,200px);mix-blend-mode:multiply;border-radius:50%;transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-24px));transition:transform .9s var(--ease);pointer-events:none}
+
+
+/* columna bento */
+.right{display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:0}
+.b{border-radius:var(--r-card);overflow:hidden;position:relative}
+.acid{background:var(--acid);color:#0D0D0D;padding:22px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.15/1}
+.acid svg{width:46%;max-width:150px;transform:rotate(calc(var(--mx)*40deg));transition:transform .9s var(--ease)}
+.acid .big{font-weight:800;font-size:clamp(28px,3.4vw,52px);letter-spacing:-.04em;line-height:.95}
+.coal{background:var(--coal);color:#F4F4F2;min-height:200px}
+.coal img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;transform:translate(calc(var(--mx)*18px),calc(var(--my)*12px));transition:transform .9s var(--ease)}
+.coal .cap{position:absolute;left:20px;bottom:18px;right:20px;display:flex;justify-content:space-between;color:#F4F4F2}
+.cta{display:flex;align-items:center;justify-content:space-between;background:var(--coal);color:#F4F4F2;border-radius:var(--r-pill);padding:8px 8px 8px 26px;text-decoration:none;font-weight:700;font-size:clamp(15px,1.3vw,19px);letter-spacing:-.01em;transition:background var(--t) var(--ease),color var(--t) var(--ease);cursor:pointer;border:0}
+.cta i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--acid);color:#0D0D0D;display:grid;place-items:center;font-size:20px;transition:transform var(--t) var(--ease)}
+.cta:hover{background:var(--acid);color:#0D0D0D}
+.cta:hover i{transform:rotate(45deg);background:#0D0D0D;color:var(--acid)}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b{opacity:0;transform:translateY(24px);animation:card var(--t) var(--ease) forwards}
+.right .b:nth-child(2){animation-delay:.15s}
+.right .cta{opacity:0;animation:in var(--t) var(--ease) .35s forwards}
+@keyframes card{to{opacity:1;transform:none}}
+
+@media (max-width:820px){
+  .slide{grid-template-columns:1fr}
+  .left{padding-right:0;gap:28px}
+  .sphere{top:56px;right:-10px}
+  h1{font-size:clamp(40px,13vw,80px)}
+}
+@media (prefers-reduced-motion:reduce){h1 .l>span,.b,.fade,.right .cta{animation:none;transform:none;opacity:1}.sphere,.coal img,.acid svg{transition:none}}
+
+.deck{position:fixed;inset:0;overflow:hidden}
+.deck .s{position:absolute;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(3%);transition:opacity .7s var(--ease),transform .7s var(--ease),visibility 0s .7s;padding:var(--pad) var(--pad) 96px;min-height:0}
+.deck .s.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.deck .s.past{transform:translateX(-3%)}
+.c{display:flex;flex-direction:column;gap:clamp(16px,3vh,34px)}
+.hd{display:flex;justify-content:space-between}
+.h{font-weight:800;font-size:clamp(32px,5.6vw,92px);line-height:.95;letter-spacing:-.04em;max-width:14ch}
+.h.sm{font-size:clamp(30px,4.6vw,72px)}
+.rv{display:block;overflow:hidden;padding-bottom:.06em}
+.rv>span{display:block;transform:translateY(105%);transition:transform .7s var(--ease)}
+.on .rv>span{transform:none}
+.on .rv:nth-child(2)>span{transition-delay:.09s}.on .rv:nth-child(3)>span{transition-delay:.18s}
+.mute{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.up{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease) var(--d,.25s),transform .7s var(--ease) var(--d,.25s)}
+.on .up{opacity:1;transform:none}
+.cols2{display:grid;grid-template-columns:5fr 7fr;gap:var(--pad);align-items:start}
+.card{background:var(--white);border-radius:var(--r-card);padding:clamp(16px,1.8vw,26px);display:flex;flex-direction:column;gap:8px}
+.card.acid{background:var(--acid);color:#0D0D0D;aspect-ratio:auto}
+.card.coal{background:var(--coal);color:#F4F4F2}
+.card.stone{background:var(--stone)}
+.card b{font-weight:800;font-size:clamp(17px,1.7vw,24px);letter-spacing:-.02em;line-height:1.05}
+.card p,.t{font-family:var(--f-mono);font-size:clamp(14px,1.25vw,17px);line-height:1.55;font-weight:500}
+.n{font-family:var(--f-mono);font-size:12px;opacity:.7}
+.price{font-weight:800;font-size:clamp(40px,6vw,96px);letter-spacing:-.05em;line-height:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.packs{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto auto;gap:12px}
+.packs .big{grid-row:span 2;justify-content:space-between;min-height:340px}
+.pill{display:inline-block;border-radius:var(--r-pill);padding:6px 14px;background:#0D0D0D;color:var(--acid);font-family:var(--f-mono);font-size:12px;width:fit-content}
+.img{border-radius:var(--r-card);overflow:hidden;position:relative;min-height:150px;background:var(--stone)}
+.img img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;mix-blend-mode:multiply}
+.img.d img{mix-blend-mode:normal}
+.px{transform:translate(calc(var(--mx)*var(--k,14)*1px),calc(var(--my)*var(--k,14)*1px));transition:transform .9s var(--ease)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:var(--r-pill);padding:clamp(14px,2.4vh,26px) clamp(20px,2.4vw,36px);background:var(--white);font-weight:800;font-size:clamp(18px,2.8vw,40px);letter-spacing:-.03em;line-height:1}
+.row span.t{font-weight:400;max-width:34ch;text-align:right;letter-spacing:0}
+.row.acid{background:var(--acid);color:#0D0D0D}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom,0px))}
+.nav div{display:flex;gap:8px}
+.nb{font-family:var(--f-mono);font-size:13px;color:var(--ink);background:var(--stone);border:0;border-radius:var(--r-pill);padding:11px 20px;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
+.nb:hover{background:var(--acid);color:#0D0D0D}.nb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.foot2{font-family:var(--f-mono);font-size:14px;line-height:1.5;opacity:.8;font-weight:500}
+@media(max-width:820px){.cols2,.packs{grid-template-columns:1fr}.packs .big{grid-row:auto;min-height:0}.row{border-radius:var(--r-card);flex-direction:column;align-items:flex-start}.row span.t{text-align:left}}
+@media(prefers-reduced-motion:reduce){.deck .s,.rv>span,.up,.px{transition:none}}
+
+.card.on{background:var(--acid);color:#0D0D0D}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font-family:var(--f-mono);font-size:13px;border:0;border-radius:var(--r-pill);padding:10px 18px;background:var(--stone);color:var(--ink);cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
+.tab.on{background:var(--acid);color:#0D0D0D}.tab:focus-visible,.card[role=button]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{font-family:var(--f-mono);font-size:12.5px;border-radius:var(--r-pill);padding:9px 16px;background:var(--stone);opacity:.3;transition:all .6s var(--ease);transform:scale(.96)}
+.ch.in{opacity:1;background:var(--ink);color:var(--canvas);transform:none}
+.chips.G .ch.in{background:var(--acid);color:#0D0D0D}
+.ag{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ag b{font-family:var(--f-mono);font-size:11px;text-align:center;font-weight:400;opacity:.6}
+.ag i{aspect-ratio:2.6/1;border-radius:10px;background:var(--stone);transition:background .6s var(--ease)}
+.ag i.f{background:var(--ink)}.ag i.n{background:var(--acid)}
+.big{font-weight:800;font-size:clamp(48px,7vw,110px);letter-spacing:-.05em;line-height:.9}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px;cursor:pointer}
+.lab{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12.5px}
+.bar{height:6px;border-radius:6px;background:var(--stone);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acid);transition:width .7s var(--ease)}
+.gw{position:relative;overflow-x:auto;padding-bottom:6px}
+.gt{display:grid;grid-template-columns:150px repeat(16,minmax(24px,1fr));gap:5px 3px;align-items:center;min-width:640px;position:relative}
+.gt button{font-family:var(--f-mono);font-size:10.5px;border:0;background:none;color:var(--ink);padding:4px 0;cursor:pointer;border-radius:6px}
+.gt button.sel{background:var(--acid);color:#0D0D0D}
+.gt .gl{font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.gt .gb{height:22px;border-radius:var(--r-pill);background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.gt .gb.go{transform:none}
+.gt .ms{text-align:center;font-size:14px;opacity:0;transition:opacity .6s var(--ease) .6s}.gt .ms.go{opacity:1}
+.ph{position:absolute;top:0;bottom:0;background:var(--acid);opacity:.28;border-radius:8px;pointer-events:none;transition:left .5s var(--ease);z-index:0}
+.gt>*{position:relative;z-index:1}.gt>.ph{position:absolute;z-index:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+.pk{display:flex;flex-direction:column;gap:10px}
+.pk .price{font-size:clamp(38px,4.6vw,72px)}
+.old{font-family:var(--f-mono);font-size:12px;opacity:.75}
+.sel.card{outline:3px solid var(--ink)}
+.card[role=button]{cursor:pointer;transition:transform .5s var(--ease)}.card[role=button]:hover{transform:translateY(-4px)}
+#s1,#s1 .left{min-width:0}#s1{grid-template-columns:minmax(0,65fr) minmax(0,35fr);max-width:100vw;overflow-x:hidden}#s1 h1{font-size:clamp(40px,6.2vw,104px)}#s1 .sphere{right:2vw}.deck{overflow-x:hidden}:root{--canvas:#121212;--white:#1E1E1D;--stone:#2A2A28;--ink:#F4F4F2;--hair:rgba(244,244,242,.16);color-scheme:dark}.sphere,.img img{mix-blend-mode:normal!important}.nb{font-size:14px}.tab{font-size:15px}.ch{font-size:14px}.ag b{font-size:12px}.nav{background:var(--canvas);border-top:1px solid var(--hair)}@media(max-width:820px){#s1{grid-template-columns:1fr}#s1 .sphere{display:none}#s1 .right{grid-template-rows:auto auto auto}}.cta{background:var(--acid);color:#0D0D0D}.cta i{background:#0D0D0D;color:var(--acid)}.cta:hover{background:#0D0D0D;color:var(--acid)}.cta:hover i{background:var(--acid);color:#0D0D0D}.ch{opacity:.7}.ch.in{opacity:1}.deck .s{padding-bottom:110px}#s1 .right{grid-template-rows:auto minmax(0,1fr) auto}#s1 .acid{aspect-ratio:auto!important;height:clamp(220px,34vh,320px)}#s1 .coal{min-height:200px}.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:720px;align-items:end}.lc{display:flex;flex-direction:column;gap:4px}.lc i{display:block;background:var(--stone);border-radius:14px 14px 0 0}.lc i.g{background:var(--acid)}.lc i.sc{background:var(--ink);border:1px solid var(--line)}.lc b{font-size:15px;margin-top:2px}.lc span{font-size:13px;font-weight:500;opacity:.8}@media (max-height:820px){.h{font-size:clamp(30px,4.6vw,64px)}.card{padding:12px 16px}.c{gap:12px}.deck .s{padding-top:56px}}.chips{gap:6px}.ch{padding:6px 12px;font-size:13px}.lvl{margin-top:4px}
+.deck .s{padding-bottom:110px}
+.dtl{border:1px solid var(--hair);border-radius:var(--r-card);background:var(--white);padding:0;overflow:hidden}
+.dtl summary{cursor:pointer;list-style:none;padding:clamp(14px,1.8vw,22px);display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:clamp(16px,1.7vw,22px)}
+.dtl summary::-webkit-details-marker{display:none}
+.dtl summary span.pl{font-family:var(--f-mono);font-size:14px;font-weight:600}
+.dtl summary:after{content:"+";font-size:26px;font-weight:400;line-height:1}
+.dtl[open] summary:after{content:"−"}
+.dtl ul{padding:0 clamp(14px,1.8vw,22px) clamp(14px,1.8vw,22px) clamp(14px,1.8vw,22px)}
+.dtl li{font-size:15px}
+.opt{display:flex;flex-direction:column;gap:12px}
+.tagx{font-family:var(--f-mono);font-size:12px;font-weight:600;border-radius:var(--r-pill);padding:5px 12px;background:var(--stone);width:fit-content}
+.tagx.rec{background:var(--acid);color:#0D0D0D}.tagx.no{background:transparent;border:1px solid var(--hair);opacity:.8}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;border-radius:var(--r-pill);padding:14px 26px;background:var(--acid);color:#0D0D0D;border:0;cursor:pointer}
+.btn.ghost{background:var(--stone);color:var(--ink)}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.demo{position:fixed;top:14px;right:var(--pad);z-index:25;font-family:var(--f-mono);font-size:12px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--stone);border-radius:var(--r-pill);padding:7px 14px;opacity:.85}
+.nav a{text-decoration:none}.demo:hover{background:var(--acid);color:#0D0D0D}
+.back{text-decoration:none;color:var(--ink);font-family:var(--f-mono);font-size:13px;font-weight:600}
+.stepper{display:flex;gap:8px;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;transition:all .6s var(--ease)}
+.mo{background:var(--white);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;animation:fadeup .6s var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mo h4{font-family:var(--f-head);font-size:17px;font-weight:800}
+.wk{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center;font-family:var(--f-mono);font-size:12px}
+.wk>span:first-child{opacity:.7}
+.chipz{display:flex;gap:4px;flex-wrap:wrap}
+.cz{width:26px;height:20px;border-radius:6px;background:var(--stone);display:inline-block}
+.cz.v{background:var(--ink);position:relative}
+.cz.v:after{content:"";position:absolute;left:10px;top:5px;border-left:6px solid var(--canvas);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.cz.p{background:var(--acid)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--f-mono);font-size:13px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+@media (max-width:820px){.demo{top:auto;bottom:70px}}
+</style></head><body><div class="noise" aria-hidden="true"></div><a class="demo" href="https://wordpress.org/plugins/radius-booking/" target="_blank" rel="noopener">Demo</a><div class="deck"><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 1 · Vuestra respuesta</span><span>01 / 06</span></div>
+<h2 class="h sm"><span class="rv"><span>Gracias, Carlos.</span></span><span class="rv"><span>Os respondemos.</span></span></h2>
+<p class="t up">Nos gusta que confiéis en nosotros y queremos que este proyecto funcione para ambas partes. Esto es lo que nos planteáis:</p>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="card up" style="--d:.2s"><span class="n">01</span><b>Mantener 3.750 €</b><p>El plan Growth, sin cambiar precio.</p></div><div class="card up" style="--d:.3s"><span class="n">02</span><b>Ampliar a 6 meses</b><p>En lugar de 2, para implantar la herramienta y medir resultados.</p></div><div class="card up" style="--d:.4s"><span class="n">03</span><b>Un proyecto compartido</b><p>Un caso real que nos ayuda a validar y adaptar la solución.</p></div></div>
+<div class="card acid up" style="--d:.5s"><span class="n">Nuestra respuesta</span><b>Sí, con tres opciones claras.</b><p>Podéis elegir la que mejor encaje con vuestro momento. Lo vemos juntos en la reunión.</p></div></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 1 · Contrapropuestas</span><span>02 / 06</span></div>
+<h2 class="h sm"><span class="rv"><span>Tres formas</span></span><span class="rv"><span>de empezar.</span></span></h2>
+<div class="opt">
+<details class="dtl up" style="--d:.2s"><summary><span>A · Growth 2 meses</span><span class="pl">3.750 €</span></summary><ul><li>4 vídeos y 14 publicaciones en 2 meses.</li><li>Anuncios en Instagram y Facebook durante 2 meses.</li><li>Landing page con SEO y CRO, agenda online, ficha de Google y botón de WhatsApp.</li><li>Medición con Google Analytics e informe mensual.</li></ul></details>
+<details class="dtl up" style="--d:.3s"><summary><span>B · Growth 4 meses</span><span class="pl">4.200 €</span></summary><ul><li>8 vídeos (2 al mes) y 28 publicaciones (2 a la semana) en 4 meses.</li><li>Anuncios durante 4 meses.</li><li>Todo lo de Growth, con seguimiento mensual del avance.</li></ul></details>
+<details class="dtl up" style="--d:.4s" open><summary><span>C · Growth 6 meses · lo que planteáis</span><span class="pl">3.750 €</span></summary><ul><li>6 vídeos (1 al mes) y el resto del calendario con publicaciones de imagen.</li><li>Anuncios durante 6 meses.</li><li>Todo lo de Growth, con la herramienta adaptada a vuestra clínica.</li><li>Colaboración como caso de éxito, con un seguimiento compartido.</li></ul></details>
+</div>
+<p class="foot2 up">Precios sin IVA. Los anuncios se pagan aparte, directamente a Meta.</p></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 1 · Asistente en la web</span><span>03 / 06</span></div>
+<h2 class="h sm"><span class="rv"><span>Cómo queremos</span></span><span class="rv"><span>que atienda.</span></span></h2>
+<div class="grid">
+<div class="card up" style="--d:.2s"><span class="tagx no">Opción 1</span><b>Botón de WhatsApp</b><p>Lleva al paciente a un chat contigo con un mensaje ya escrito. Sin coste adicional.</p></div>
+<div class="card acid up" style="--d:.3s"><span class="tagx rec">Opción 2 · Recomendada</span><b>Asistente integrado en la web</b><p>Pregunta qué tratamiento, qué día y qué hora, y consulta el calendario de la web para ofrecer huecos reales y reservar.</p></div>
+<div class="card up" style="--d:.4s"><span class="tagx no">Opción 3 · No recomendada</span><b>Asistente dentro de WhatsApp</b><p>Cada mensaje tiene coste de Meta (en España, unos 0,06 € si es de marketing y unos 0,017 € si es de utilidad), más la cuota mensual de la plataforma.</p></div>
+</div>
+<p class="foot2 up">La opción 2 usa Radius Booking Pro, con una clave de IA (OpenAI o Google Gemini) que se paga según el uso.</p></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 1 · Huecos libres</span><span>04 / 06</span></div>
+<h2 class="h sm"><span class="rv"><span>Avisos de</span></span><span class="rv"><span>huecos libres.</span></span></h2>
+<div class="cols2"><div class="c"><div class="card up" style="--d:.2s"><span class="n">Lo que no es viable</span><b>Un asistente que rellena huecos solo</b><p>WhatsApp solo permite escribir a quien ya ha dado su permiso. Los avisos masivos necesitan plantillas aprobadas por Meta y se cobran por mensaje. Además, hace falta consentimiento para tratar los datos de los pacientes.</p></div></div>
+<div class="c"><div class="card acid up" style="--d:.4s"><span class="n">Lo que sí funciona</span><b>«Avísame si este hueco queda libre»</b><p>El paciente se apunta desde el calendario. Solo recibe aviso si se libera ese hueco y lo ha pedido él.</p></div><p class="foot2 up">Lo confirmamos en la demo, y si el plugin no lo incluye, lo montamos con un aviso por correo.</p></div></div></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 1 · Herramienta</span><span>05 / 06</span></div>
+<h2 class="h sm"><span class="rv"><span>Radius Booking,</span></span><span class="rv"><span>la que usaremos.</span></span></h2>
+<div class="cols2"><div class="c"><p class="t up">Calendario de reservas en tu web: los pacientes ven los huecos reales, eligen día y hora, y reservan. Recibís el aviso al momento.</p><div class="up" style="--d:.3s"><a class="btn" href="https://wordpress.org/plugins/radius-booking/" target="_blank" rel="noopener">Ver la demo →</a></div></div>
+<div class="c"><div class="card up" style="--d:.3s"><span class="n">Incluido</span><b>Calendario en tiempo real</b><p>Confirmaciones por correo, sincronización con Google Calendar y portal del paciente.</p></div><div class="card up" style="--d:.4s"><span class="n">Pro</span><b>Asistente conversacional</b><p>Pregunta y reserva por chat usando el mismo calendario. Requiere una clave de IA.</p></div></div></div></section><section class="s c"><div class="hd mono up" style="--d:0s"><span>Fase 1 · Siguiente paso</span><span>06 / 06</span></div>
+<h2 class="h sm"><span class="rv"><span>Vamos</span></span><span class="rv"><span>allá!</span></span></h2>
+<p class="lead up" style="--d:.2s">Nos gustaría conoceros a vuestra compañera con calma. ¿Os viene bien el sábado o el domingo por la tarde? Si no, lo vemos el fin de semana que viene.</p>
+<div class="row2 up" style="--d:.3s;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="fase2.html">Ver la Fase 2 · Calendario →</a><a class="btn ghost" href="index.html">Volver al inicio</a></div></section><nav class="nav" aria-label="Navegación"><span class="mono" id="ct">01 / 01</span><div><a class="nb" href="index.html">Inicio</a><button class="nb" id="pv">←</button><button class="nb" id="nx">→</button></div></nav></div><script>(function(){var s=[].slice.call(document.querySelectorAll('.deck .s')),i=0,tot=s.length;
+function go(n){n=Math.max(0,Math.min(tot-1,n));s.forEach(function(x,k){x.classList.toggle('on',k===n);x.classList.toggle('past',k<n);if(k===n)x.scrollTop=0});i=n;document.getElementById('ct').textContent=('0'+(n+1)).slice(-2)+' / '+('0'+tot).slice(-2);}
+document.getElementById('pv').onclick=function(){go(i-1)};document.getElementById('nx').onclick=function(){go(i+1)};
+addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(i+(d<0?1:-1));x0=null});
+var h=/^#d(\d+)$/.exec(location.hash);go(h?+h[1]-1:0);})();</script></body></html>
