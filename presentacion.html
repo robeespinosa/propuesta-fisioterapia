@@ -248,7 +248,7 @@ function go(n){n=Math.max(0,Math.min(sl.length-1,n));
  if(n==4)pack('G');if(n==6){wk=1;gantt(1);setTimeout(function(){$('#pl').click()},1200)}
  if(n==8)calc();if(n==9)guide('G');if(n==10)prices()}
 $('#pv').onclick=function(){go(i-1)};$('#nx').onclick=function(){go(i+1)};$('#go').onclick=function(){go(1)};
-addEventListener('keydown',function(e){if(/INPUT|BUTTON/.test(document.activeElement.tagName)&&e.key==' ')return;if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>-1&&document.activeElement.type!='range'){e.preventDefault();go(i-1)}});
+addEventListener('keydown',function(e){if(/INPUT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.isContentEditable)return;if(['ArrowRight','PageDown'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>-1&&document.activeElement.type!='range'){e.preventDefault();go(i-1)}});
 var x0=null;addEventListener('touchstart',function(e){x0=/range/.test(e.target.type)?null:e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(i+(d<0?1:-1));x0=null});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointermove',function(e){r.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));r.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
 var h=/^#d(\d+)$/.exec(location.hash);go(h?+h[1]-1:0);
