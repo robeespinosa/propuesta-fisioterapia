@@ -234,11 +234,11 @@ function go(n){n=Math.max(0,Math.min(tot-1,n));s.forEach(function(x,k){x.classLi
 document.getElementById('pv').onclick=function(){go(i-1)};document.getElementById('nx').onclick=function(){go(i+1)};
 addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}});
 var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(i+(d<0?1:-1));x0=null});
-var h=/^#d(\d+)$/.exec(location.hash);go(h?+h[1]-1:0);})();</script><script>(function(){var P={2:{m:2,vid:[1,3],posts:[2,2,2,1],lbl:'2 meses · 4 vídeos y 14 publicaciones'},4:{m:4,vid:[1,3],posts:[2,2,2,1],lbl:'4 meses · 8 vídeos y 28 publicaciones'},6:{m:6,vid:[2],posts:[3,3,3,3],lbl:'6 meses · 6 vídeos, el resto con publicaciones de imagen'}};
+var h=/^#d(\d+)$/.exec(location.hash);go(h?+h[1]-1:0);})();</script><script>(function(){var P={2:{m:2,vid:[1,3],posts:[2,2,2,1],lbl:'2 meses · 4 vídeos y 14 publicaciones'},4:{m:4,vid:[1,3],posts:[2,2,2,1],lbl:'4 meses · 8 vídeos y 28 publicaciones'},6:{m:6,vid:function(mo){return mo<=2?[1,3]:[2]},posts:[3,3,3,3],lbl:'6 meses · 8 vídeos (2 en los meses 1 y 2), el resto con publicaciones de imagen'}};
 function render(k){var p=P[k],c=document.getElementById('cal');c.innerHTML='';
  for(var mo=1;mo<=p.m;mo++){var b=document.createElement('div');b.className='mo';b.style.animationDelay=((mo-1)*.08)+'s';b.innerHTML='<h4>Mes '+mo+'</h4>';
   for(var w=1;w<=4;w++){var r='<div class="wk"><span>Sem '+w+'</span><div class="chipz">';
-   if(p.vid.indexOf(w)>-1)r+='<span class="cz v" title="Vídeo"></span>';
+   var vw=typeof p.vid==='function'?p.vid(mo):p.vid;if(vw.indexOf(w)>-1)r+='<span class="cz v" title="Vídeo"></span>';
    var n=p.posts[w-1];for(var j=0;j<n;j++)r+='<span class="cz p" title="Publicación"></span>';
    r+='</div></div>';b.innerHTML+=r}
   c.appendChild(b)}
